@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Interactive Lamp Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="background-glow"></div>
+
+<div class="container">
+
+    <!-- Lamp -->
+    <div class="lamp-section">
+
+        <div class="ceiling-wire"></div>
+
+        <div class="lamp">
+
+            <div id="pullString" class="pull-chain">
+                <div class="chain-ball"></div>
+            </div>
+
+            <div class="lamp-head"></div>
+
+            <div class="lamp-glow"></div>
+
+        </div>
+
+    </div>
+
+    <!-- Login Card -->
+    <div class="login-card">
+
+        <div class="logo">
+    <i class="fa-solid fa-right-to-bracket"></i>
+    <span>Login Page</span>
+</div>
+
+<p class="subtitle">
+    Sign in to continue your journey
+</p>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+
+            <div class="input-box">
+                <i class="fa-regular fa-envelope"></i>
+                <input
+                type="email"
+                placeholder="you@example.com"
+                required>
+            </div>
+
+            <label>Password</label>
+
+            <div class="input-box">
+
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                id="password"
+                type="password"
+                placeholder="********"
+                required>
+
+                <i
+                class="fa-solid fa-eye eye"
+                onclick="togglePassword()">
+                </i>
+
+            </div>
+
+            <div class="forgot">
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit">
+                Sign In
+            </button>
+
+            <div class="signup">
+                Don't have an account?
+                <a href="#">Sign Up</a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>

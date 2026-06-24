@@ -1,0 +1,569 @@
+
+:root{
+
+--primary:#b100ff;
+--secondary:#ff00ff;
+--glow:#d100ff;
+
+--bg1:#3d005f;
+--bg2:#170022;
+--bg3:#08000d;
+
+}
+
+/* =========================
+   RESET
+========================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+min-height:100vh;
+
+background:
+radial-gradient(
+circle,
+var(--bg1) 0%,
+var(--bg2) 45%,
+var(--bg3) 100%
+);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+overflow:hidden;
+
+transition:
+background 1s ease,
+filter .8s ease;
+}
+
+/* =========================
+   DARK ROOM EFFECT
+========================= */
+
+body::after{
+
+content:"";
+
+position:fixed;
+inset:0;
+
+background:
+radial-gradient(
+circle,
+transparent 0%,
+rgba(0,0,0,.20) 70%,
+rgba(0,0,0,.55) 100%
+);
+
+pointer-events:none;
+}
+
+/* =========================
+   BACKGROUND GLOW
+========================= */
+
+.background-glow{
+
+position:absolute;
+
+width:700px;
+height:700px;
+
+background:var(--secondary);
+
+filter:blur(350px);
+
+opacity:.06;
+
+border-radius:50%;
+
+transition:all 1s ease;
+
+z-index:-1;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container{
+
+width:100%;
+max-width:1200px;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+gap:120px;
+
+padding:20px;
+}
+
+/* =========================
+   LAMP SECTION
+========================= */
+
+.lamp-section{
+
+flex:1;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+position:relative;
+}
+
+.ceiling-wire{
+
+position:absolute;
+
+top:-180px;
+
+width:4px;
+height:200px;
+
+background:#e5e5e5;
+}
+
+/* =========================
+   LAMP
+========================= */
+
+.lamp{
+
+position:relative;
+
+width:260px;
+height:340px;
+}
+
+.lamp-head{
+
+width:190px;
+height:95px;
+
+margin:auto;
+
+background:
+linear-gradient(
+180deg,
+#ffffff,
+#d7d7d7
+);
+
+border-radius:
+25px 25px 120px 120px;
+
+box-shadow:
+0 8px 30px rgba(255,255,255,.12);
+
+position:relative;
+
+z-index:10;
+}
+
+.lamp-head::before{
+
+content:"";
+
+position:absolute;
+
+top:-8px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:35px;
+height:12px;
+
+background:#f5f5f5;
+
+border-radius:20px;
+}
+
+/* =========================
+   LAMP GLOW
+========================= */
+
+.lamp-glow{
+
+position:absolute;
+
+left:50%;
+top:70px;
+
+transform:translateX(-50%);
+
+width:380px;
+height:380px;
+
+background:
+radial-gradient(
+circle,
+rgba(255,255,255,.25),
+transparent 75%
+);
+
+opacity:.15;
+
+filter:blur(110px);
+
+transition:all .8s ease;
+}
+
+/* =========================
+   CHAIN
+========================= */
+
+.pull-chain{
+
+position:absolute;
+
+left:50%;
+top:60px;
+
+transform:translateX(-50%);
+
+width:3px;
+height:120px;
+
+background:white;
+
+cursor:pointer;
+
+z-index:20;
+}
+
+.chain-ball{
+
+position:absolute;
+
+bottom:-10px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:18px;
+height:18px;
+
+background:white;
+
+border-radius:50%;
+
+box-shadow:
+0 0 15px white;
+}
+
+/* =========================
+   LOGIN CARD
+========================= */
+
+.login-card{
+
+width:430px;
+
+background:
+rgba(255,255,255,.08);
+
+backdrop-filter:blur(25px);
+
+border:
+1px solid rgba(255,255,255,.10);
+
+border-radius:30px;
+
+padding:40px;
+
+transition:.7s ease;
+
+box-shadow:
+0 0 25px rgba(255,255,255,.04);
+}
+
+.login-hidden{
+
+opacity:0;
+
+transform:
+translateY(80px)
+scale(.90);
+
+pointer-events:none;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+
+display:flex;
+align-items:center;
+gap:12px;
+
+font-size:24px;
+font-weight:700;
+
+color:white;
+}
+
+.logo i{
+
+color:var(--secondary);
+}
+
+/* =========================
+   TITLE
+========================= */
+
+h1{
+
+margin-top:20px;
+margin-bottom:10px;
+
+font-size:36px;
+
+color:white;
+}
+
+.subtitle{
+
+color:#d6d6d6;
+
+margin-bottom:25px;
+
+line-height:1.6;
+}
+
+/* =========================
+   LABELS
+========================= */
+
+label{
+
+display:block;
+
+color:white;
+
+font-size:14px;
+
+margin-top:18px;
+margin-bottom:10px;
+}
+
+/* =========================
+   INPUT BOX
+========================= */
+
+.input-box{
+
+height:58px;
+
+display:flex;
+align-items:center;
+
+padding:0 16px;
+
+border-radius:15px;
+
+background:
+rgba(255,255,255,.05);
+
+border:
+1px solid rgba(255,255,255,.08);
+
+transition:.4s;
+}
+
+.input-box:focus-within{
+
+border-color:var(--secondary);
+
+box-shadow:
+0 0 18px var(--glow);
+}
+
+.input-box i{
+
+color:var(--secondary);
+}
+
+.input-box input{
+
+flex:1;
+
+background:none;
+border:none;
+outline:none;
+
+padding-left:10px;
+
+font-size:15px;
+
+color:white;
+}
+
+.input-box input::placeholder{
+
+color:#cfcfcf;
+}
+
+.eye{
+
+cursor:pointer;
+}
+
+/* =========================
+   FORGOT PASSWORD
+========================= */
+
+.forgot{
+
+margin-top:12px;
+
+text-align:right;
+}
+
+.forgot a{
+
+color:var(--secondary);
+
+text-decoration:none;
+}
+
+/* =========================
+   BUTTON
+========================= */
+
+button{
+
+width:100%;
+height:58px;
+
+margin-top:25px;
+
+border:none;
+
+border-radius:15px;
+
+font-size:17px;
+font-weight:600;
+
+cursor:pointer;
+
+color:white;
+
+background:
+linear-gradient(
+90deg,
+var(--primary),
+var(--secondary)
+);
+
+box-shadow:
+0 0 20px var(--glow);
+
+transition:.3s;
+}
+
+button:hover{
+
+transform:
+translateY(-3px);
+}
+
+/* =========================
+   SIGNUP
+========================= */
+
+.signup{
+
+margin-top:20px;
+
+text-align:center;
+
+color:#d6d6d6;
+}
+
+.signup a{
+
+color:var(--secondary);
+
+font-weight:600;
+
+text-decoration:none;
+}
+
+/* =========================
+   TABLET
+========================= */
+
+@media(max-width:900px){
+
+.container{
+
+flex-direction:column;
+
+gap:30px;
+}
+
+.lamp{
+
+transform:scale(.80);
+}
+
+.login-card{
+
+width:100%;
+max-width:450px;
+}
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px){
+
+.container{
+
+padding:15px;
+}
+
+.lamp{
+
+transform:scale(.60);
+}
+
+.login-card{
+
+padding:25px;
+}
+
+.logo{
+
+font-size:20px;
+}
+
+h1{
+
+font-size:28px;
+}
+
+.subtitle{
+
+font-size:14px;
+}
+}
+
